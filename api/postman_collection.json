@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Recipe API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Add a recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/recipes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Carbonara\",\n  \"servings\": \"4\",\n  \"ingredients\": [\n    {\n      \"quantity\": \"200g\",\n      \"name\": \"Spaghetti\"\n    },\n    {\n      \"quantity\": \"2 cloves\",\n      \"name\": \"Garlic\"\n    }\n  ],\n  \"directions\": [\n    \"Boil the pasta.\",\n    \"Mix and serve.\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "2. List all recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/recipes"
+      }
+    },
+    {
+      "name": "3. Search by ingredient",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/recipes?q=garlic"
+      }
+    },
+    {
+      "name": "4. Show one recipe",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8080/recipes/1"
+      }
+    },
+    {
+      "name": "5. Update a recipe",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/recipes/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Carbonara for two\",\n  \"servings\": \"2\",\n  \"ingredients\": [\n    {\n      \"quantity\": \"100g\",\n      \"name\": \"Spaghetti\"\n    },\n    {\n      \"quantity\": \"1\",\n      \"name\": \"Egg\"\n    }\n  ],\n  \"directions\": [\n    \"Boil the pasta.\",\n    \"Mix and serve.\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Error: no name",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/recipes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ingredients\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Delete a recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:8080/recipes/1"
+      }
+    }
+  ]
+}
