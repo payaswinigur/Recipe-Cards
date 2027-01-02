@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Scan a card — Recipe Cards{% endblock %}
+
+{% block content %}
+  <p class="backlink"><a href="{{ url_for('index') }}">&larr; All recipes</a></p>
+  <h1 class="page-title">Scan a card</h1>
+  <div id="scan"></div>
+  <script type="module" src="{{ url_for('static', filename='scan.js') }}"></script>
+{% endblock %}
